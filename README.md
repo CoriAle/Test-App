@@ -1,11 +1,43 @@
-# Live Coding Boilerplate — Next.js (Pages + SSR) + Chakra UI
+# Frontend Live Coding Challenge
 
-## Run locally
+Next.js + Chakra UI + TypeScript boilerplate for technical interviews.
+
+## Prerequisites
+
+- Node.js 18.17+ (check with `node -v`)
+
+## Setup
+
 ```bash
-pnpm i # or npm i / yarn
-pnpm dev # or npm run dev / yarn dev
+npm install
+npm run dev
 ```
 
-## References
-- DummyJSON Products API: https://dummyjson.com/products
-- Chakra UI Documentation: https://chakra-ui.com/docs 
+Open http://localhost:3000
+
+## API
+
+**Products API**: https://dummyjson.com/products
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /products` | List all products |
+| `GET /products/{id}` | Single product by ID |
+
+**Full docs**: https://dummyjson.com/docs/products
+
+## Tech Stack
+
+- [Next.js 14](https://nextjs.org/docs) (Pages Router)
+- [Chakra UI 2.8](https://chakra-ui.com/docs)
+- [TypeScript 5](https://www.typescriptlang.org/docs)
+
+## Project Structure
+
+```
+src/
+├── pages/          # Next.js pages
+├── components/     # React components
+├── lib/            # Utilities and API functions
+└── styles/         # Global styles
+```

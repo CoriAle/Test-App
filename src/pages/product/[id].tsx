@@ -1,25 +1,28 @@
+import { Container, Heading } from '@chakra-ui/react';
 import { GetServerSideProps } from 'next';
-import { Container, Heading, Code } from '@chakra-ui/react';
-import Image from 'next/image';
-import { fetchProduct } from '@/lib/fetch';
+import { useRouter } from 'next/router';
+import { fetchProduct } from '../../lib/fetch';
 
-type Product = any; // intentionally loose
+interface ProductPageProps {
+  // TODO: Define your props
+}
 
-type Props = { product: Product };
-
-export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
-  const id = ctx.params?.id;
-
-  const product = await fetchProduct(id);
-
-  return { props: { product } };
+export const getServerSideProps: GetServerSideProps<ProductPageProps> = async ({ params }) => {
+  const id = params?.id as string;
+  // TODO: Fetch product and return as props
+  return {
+    props: {},
+  };
 };
 
-export default function ProductPage({ product }: Props) {
+export default function ProductPage({}: ProductPageProps) {
+  const router = useRouter();
+  const { id } = router.query;
+
   return (
     <Container maxW="4xl" py={8}>
-      <Heading size="lg" mb={4}>Product</Heading>
-      <Code whiteSpace="pre-wrap">{JSON.stringify(product, null, 5)}</Code>
+      <Heading size="lg" mb={6}>Product {id}</Heading>
+      {/* TODO: Build your product detail here */}
     </Container>
   );
-} 
+}
