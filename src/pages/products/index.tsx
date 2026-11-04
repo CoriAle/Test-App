@@ -6,6 +6,7 @@ interface ProductsPageProps {
   // TODO: Define your props
 }
 
+// Next.js Pages Router: getServerSideProps runs on the server on every request.
 export const getServerSideProps: GetServerSideProps<ProductsPageProps> = async () => {
   // TODO: Fetch products and return as props
   return {

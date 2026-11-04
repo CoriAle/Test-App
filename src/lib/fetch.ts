@@ -6,8 +6,8 @@ export async function fetchProducts() {
   return res.json();
 }
 
-export async function fetchProduct(id: string | number) {
-  const res = await fetch(`${API_BASE}/products/${id}`);
-  if (!res.ok) throw new Error('Failed to fetch product');
-  return res.json();
-}
+// export async function fetchProduct(id: string | number) {
+//   const res = await fetch(`${API_BASE}/products/${id}`);
+//   if (!res.ok) throw new Error('Failed to fetch product');
+//   return res.json();
+// }
