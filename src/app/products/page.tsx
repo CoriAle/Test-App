@@ -8,7 +8,7 @@ import { fetchProducts } from '@/lib/fetch';
 export const dynamic = 'force-dynamic';
 
 export default async function ProductsPage() {
-  // TODO: Fetch products, e.g. const { products } = await fetchProducts();
+  // TODO: Fetch products and render them.
   // You can use fetchProducts() from '@/lib/fetch'. The shape of the response
   // ({ products, total, skip, limit } and the fields of each product) is
   // described in its docstring.
