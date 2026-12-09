@@ -1,14 +1,7 @@
 import type { AppProps } from 'next/app';
-import { ChakraProvider, createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
+import { ChakraProvider } from '@chakra-ui/react';
+import { system } from '@/styles/theme';
 import '@/styles/globals.css';
-
-const config = defineConfig({
-  theme: {
-    tokens: {}
-  }
-});
-
-const system = createSystem(defaultConfig, config);
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (

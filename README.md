@@ -13,9 +13,9 @@ npm install
 npm run dev
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
+Open http://localhost:3000/products
 
-Open http://localhost:3000
+Other checks: `npm run lint`, `npm run typecheck`, `npm run build`.
 
 ## API
 
@@ -28,9 +28,25 @@ Open http://localhost:3000
 
 **Full docs**: https://dummyjson.com/docs/products
 
+## Routers
+
+Both Next.js routers are available side by side. The App Router is the main one;
+the Pages Router version lives under a `/pages-router` prefix because both routers
+cannot serve the same URL. Pick the one you prefer:
+
+| Router | URL | Files |
+|--------|-----|-------|
+| App Router (main) | http://localhost:3000/products | `src/app/products/page.tsx` (async Server Component) |
+| Pages Router | http://localhost:3000/pages-router/products | `src/pages/pages-router/products/index.tsx` (data via `getServerSideProps`) |
+
+Both use the same Chakra theme (`src/styles/theme.ts`). The App Router has its
+own root layout and providers (`src/app/layout.tsx`, `src/app/providers.tsx`),
+which include an Emotion cache required for SSR without hydration errors.
+Delete the router you don't use if you want a single-router project.
+
 ## Tech Stack
 
-- [Next.js 16](https://nextjs.org/docs) (Pages Router)
+- [Next.js 16](https://nextjs.org/docs) (Pages Router and App Router)
 - [Chakra UI 3](https://chakra-ui.com/docs)
 - [TypeScript 6](https://www.typescriptlang.org/docs)
 
@@ -38,8 +54,9 @@ Open http://localhost:3000
 
 ```
 src/
-├── pages/          # Next.js pages
+├── app/            # Next.js App Router (layout, providers, /products)
+├── pages/          # Next.js Pages Router (/pages-router/products)
 ├── components/     # React components
 ├── lib/            # Utilities and API functions
-└── styles/         # Global styles
+└── styles/         # Global styles and Chakra theme
 ```
