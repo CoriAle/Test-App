@@ -4,7 +4,7 @@ Next.js + Chakra UI + TypeScript boilerplate for technical interviews.
 
 ## Prerequisites
 
-- Node.js 18.17+ (check with `node -v`)
+- Node.js 20.19+ (check with `node -v`)
 
 ## Setup
 
@@ -12,6 +12,8 @@ Next.js + Chakra UI + TypeScript boilerplate for technical interviews.
 npm install
 npm run dev
 ```
+
+Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
 
 Open http://localhost:3000
 
@@ -28,9 +30,9 @@ Open http://localhost:3000
 
 ## Tech Stack
 
-- [Next.js 14](https://nextjs.org/docs) (Pages Router)
-- [Chakra UI 2.8](https://chakra-ui.com/docs)
-- [TypeScript 5](https://www.typescriptlang.org/docs)
+- [Next.js 16](https://nextjs.org/docs) (Pages Router)
+- [Chakra UI 3](https://chakra-ui.com/docs)
+- [TypeScript 6](https://www.typescriptlang.org/docs)
 
 ## Project Structure
 

@@ -1,16 +1,19 @@
 import type { AppProps } from 'next/app';
-import { ChakraProvider, extendTheme } from '@chakra-ui/react';
+import { ChakraProvider, createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 import '@/styles/globals.css';
 
-const theme = extendTheme({
-  initialColorMode: 'light',
-  useSystemColorMode: false
+const config = defineConfig({
+  theme: {
+    tokens: {}
+  }
 });
+
+const system = createSystem(defaultConfig, config);
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <ChakraProvider theme={theme}>
+    <ChakraProvider value={system}>
       <Component {...pageProps} />
     </ChakraProvider>
   );
-} 
+}
